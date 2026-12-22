@@ -1,0 +1,8 @@
+languages = ["auto"]
+ignore = ["play/**", "speedtest.html", "apple-press-small.html", "apple-press-smallest.html", "source/vendor/**", ".mcp.json", "opencode.json", "*.log", "*.png", "*.jpg", "*.jpeg", "*.gif", "*.webp", "*.ttf", "*.otf", "*.woff", "*.woff2"]
+
+[ai]
+  enabled = true
+  rerank_model = ""
+  assist_model = ""
+  ollama_url = ""
