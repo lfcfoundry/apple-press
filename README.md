@@ -90,6 +90,7 @@ Each press earns apples. Upgrades add apples per press and per second. Every sta
 
 <table>
 <tr>
+<td align="center" valign="top"><img src="images/phone-promotion.jpg" alt="The promotion party on a phone: a new stage name and new upgrades to buy" width="250"><br><sub>A promotion party when a new stage opens</sub></td>
 <td align="center" valign="top"><img src="images/phone-stickers.jpg" alt="The sticker book on a phone, with apple faces to collect" width="250"><br><sub>The sticker book: 49 to collect</sub></td>
 </tr>
 </table>
