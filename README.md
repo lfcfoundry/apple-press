@@ -13,6 +13,12 @@
 
 </div>
 
+**At a glance**
+
+- **The problem:** Clicker games are often loud, pushy or full of ads. This one is gentle and made for kids.
+- **What you get:** Tap a cartoon apple, buy upgrades and grow a backyard orchard through a six-stage first adventure and a longer journey (13 stages in all), with a 49-sticker book.
+- **Safe by design:** No ads, no accounts, works offline in any modern browser.
+
 ## What it is and how it works
 
 Apple Press is a free clicker game for kids in a single web page. Tap the apple to pick apples, buy upgrades, and move through stages that each bring a promotion party, a new animated scene and new upgrades. The whole game, with scenes, fonts and code, is one HTML file. It runs with no server and keeps progress in your browser, so once the page is open, or saved as one file, it needs no internet. New players get a short guided tour the first time they play, and it can be skipped.
