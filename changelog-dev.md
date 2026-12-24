@@ -2,6 +2,14 @@
 
 What changed on each date, newest first, for developers, in three depths: **Quick** (what changed), **Details** (what each change did, with the test browsers named where measured) and **Deep** (the full entry: reasons, numbers, tests). People who just play read [changelog.md](changelog.md). The game's source is private; this file describes the shipped single file.
 
+## 2026-12-24 · build 2026.12.24.1646
+
+### Quick
+Replaying the tour from How to play now returns keyboard focus to the How to play button (and scrolls it into view). The first-run tour still ends on the apple.
+
+### Details
+Checked with the readable page (source files joined) before and after in Chromium 156.0.8078.79, Firefox 158.0 and WebKitGTK 2.54.5: skip, Escape and finish on replay, and skip on first run. Screen readers were not tried.
+
 ## 2026-11-22 · no new build (live page stays 2026.10.31.2352)
 
 ### Quick

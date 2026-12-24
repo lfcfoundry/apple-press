@@ -4,6 +4,10 @@ The newest changes are first. The version number is at the bottom of the page. T
 
 **Tested in:** Firefox 158.0, ungoogled Chromium 155.0.8059.39-1 and WebKitGTK 2.52.6, one at a time (the newest build, 2026.10.29.2010, passed the full check set in Chromium and a screen-picture comparison in all three).
 
+## December 24
+
+- After "Show me around" closes, the keyboard focus goes back to How to play instead of jumping to the apple.
+
 ## November 22
 
 - The readable source now matches the current game (build 2026.10.31.2352), not just the October 24 version. Nothing in the game changes.
