@@ -6627,7 +6627,7 @@ var apFR = FieldReport.start({ name: 'apple-press', version: '__APV__' });
           } catch (e) { return Promise.reject(DAMAGED); }
         },
         // Stores an imported state for the next page load: keeps the current game in `<key>-before-load`, pauses saving.
-        // Call location.reload() afterwards. Returns false if storage refused.
+        // Call location.reload() afterward. Returns false if storage refused.
         stageImport: function (imported, currentState) {
           try {
             imported[stamp] = Date.now();
@@ -6847,7 +6847,7 @@ var apFR = FieldReport.start({ name: 'apple-press', version: '__APV__' });
       c.ver = Math.max(rawVer, SAVE_VER);
       c.total = Math.max(okNum(raw.total, c.count), c.count);
       c.short = (c.short === 1 && shortOk()) ? 1 : 0;
-      // no count may go past what the shop could ever sell (a hand-edited save can't break the maths)
+      // no count may go past what the shop could ever sell (a hand-edited save can't break the math)
       bonuses.forEach(function (b) { if (c.bowned[b.name] > b.max) c.bowned[b.name] = b.max; });
       Object.keys(c.bowned).forEach(function (k) { if (/ Net$/.test(k) && c.bowned[k] > 1) c.bowned[k] = 1; });
       // names are checked against the real lists when they are used, so a bad save can't inject anything
@@ -12508,7 +12508,7 @@ var apFR = FieldReport.start({ name: 'apple-press', version: '__APV__' });
         if (!f.length) return; e.preventDefault(); f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
       }
     });
-    // Step 1: a held round button. Sliding off, lifting, a cancelled touch, or leaving the page starts it over.
+    // Step 1: a held round button. Sliding off, lifting, a canceled touch, or leaving the page starts it over.
     on(holdBtn, 'pointerdown', function (e) {
       if (!e.isPrimary || (e.pointerType === 'mouse' && e.button !== 0)) return;
       try { holdBtn.setPointerCapture(e.pointerId); } catch (er) { /* not capturable */ }
@@ -14635,7 +14635,7 @@ var apFR = FieldReport.start({ name: 'apple-press', version: '__APV__' });
   // ---- 3.28b Secret spots: two hidden taps on the background of every stage ----
   // The first pays 1% of your faster rate (per click or per second, whichever is higher), the second pays 10%. Each spot pays
   // once per stage in a run (kept in state.sec, so a reload does not refill it). Nothing marks them, except a rare faint twinkle
-  // on one that has not been found. Spots are [centre x, centre y, width, height] in the scene's own 400 x 260 picture, and sit
+  // on one that has not been found. Spots are [center x, center y, width, height] in the scene's own 400 x 260 picture, and sit
   // on things that stay put. One entry per background, in the order of the scenes (the last is Apple Paradise).
   var SECRET_SPOTS = [
     [[36, 192, 16, 24], [355, 178, 16, 38]],     // 1  Home Orchard: the front door, the ladder
