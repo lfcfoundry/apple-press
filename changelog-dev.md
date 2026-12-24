@@ -2,7 +2,7 @@
 
 What changed on each date, newest first, for developers, in three depths: **Quick** (what changed), **Details** (what each change did, with the test browsers named where measured) and **Deep** (the full entry: reasons, numbers, tests). People who just play read [changelog.md](changelog.md). The game's source is private; this file describes the shipped single file.
 
-## 2026-12-24 · source change, not built yet
+## 2026-12-24 · build 2026.12.24.1646
 
 ### Quick
 Replaying the tour from How to play now returns keyboard focus to the How to play button (and scrolls it into view). The first-run tour still ends on the apple.
