@@ -12538,10 +12538,10 @@ var apFR = FieldReport.start({ name: 'apple-press', version: '__APV__' });
       if (!drag.moved && dx * dx + dy * dy > 64) { drag.moved = true; pick.classList.add('drag'); }
       if (drag.moved) pick.style.transform = 'translate(' + dx + 'px,' + dy + 'px) scale(1.12)';
     });
-    function dragEnd(e, cancelled) {
+    function dragEnd(e, canceled) {
       if (!drag || drag.id !== e.pointerId) return;
       var d = drag; drag = null; pick.classList.remove('drag'); pick.style.transform = '';
-      if (cancelled) return;
+      if (canceled) return;
       if (d.moved) { var b = bask.getBoundingClientRect(), m = 10; if (e.clientX >= b.left - m && e.clientX <= b.right + m && e.clientY >= b.top - m && e.clientY <= b.bottom + m) pass(); }
       else setPicked(!picked);
     }
