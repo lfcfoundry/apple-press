@@ -12274,7 +12274,7 @@ var apFR = FieldReport.start({ name: 'apple-press', version: '__APV__' });
     var thing = cfg.thing;
     helpBody.textContent = '';
     var tr = mk('button', 'reset tour-replay', 'Show me around'); tr.type = 'button';
-    tr.addEventListener('click', function () { closeHelp(); tour.start(); });
+    tr.addEventListener('click', function () { closeHelp(); tourReplayed = true; tour.start(); });
     helpBody.appendChild(tr);
     helpBody.appendChild(hsec('The basics', [
       hp('Press the big apple to pick ' + thing + '. Right now each press gives ' + fmtRate(r.pc) + '. Spend what you have picked on upgrades in the list.'),
@@ -14950,6 +14950,7 @@ var apFR = FieldReport.start({ name: 'apple-press', version: '__APV__' });
     return ups[0] || document.querySelector('.shop');
   }
   // Finishing the tour (not skipping it) sends a golden apple across the scene as a gift, once per browser.
+  var tourReplayed = false;
   tour = SpotlightTour.create({
     key: TOURKEY, giftKey: 'apple-press-tourgift', root: wrap,
     steps: function () { hideTip(); return tourList(); },
@@ -14957,7 +14958,8 @@ var apFR = FieldReport.start({ name: 'apple-press', version: '__APV__' });
     autoStart: function () { return !(state.total > 0 || state.runs > 0); },
     blockHash: /^#(nosplash|selftest|season=)/,
     onStep: function (n, st) { if (!st.target) window.scrollTo(0, n ? document.documentElement.scrollHeight : 0); },
-    onClose: function () { window.scrollTo(0, 0); try { appleBtn.focus({ preventScroll: true }); } catch (e) {} },
+    // (after the first-run tour the apple has the focus; after "Show me around" it goes back to How to play, where the player came from)
+    onClose: function () { var back = tourReplayed; tourReplayed = false; window.scrollTo(0, 0); try { if (back) { $('helpBtn').focus({ preventScroll: true }); $('helpBtn').scrollIntoView({ block: 'nearest' }); } else appleBtn.focus({ preventScroll: true }); } catch (e) {} },
     onGift: function () {
       var g = {}; for (var k in BONUS[0]) g[k] = BONUS[0][k];
       g.size = '3.6rem'; g.time = [14000, 16000]; g.spawn = 'A golden apple, just for you!';   // (a little bigger and slower than usual, so a first-time player can catch it)
