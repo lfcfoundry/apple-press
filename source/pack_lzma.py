@@ -1,5 +1,5 @@
 # Makes the second self-extracting copy of the player file: the whole game is squeezed with LZMA (smaller than the gzip small copy) and
-# unpacked by the lzma-pack loader, using the 4,087-byte WebAssembly decoder where the browser allows it and the JavaScript decoder otherwise.
+# unpacked by the lzma-pack loader, using the 5,024-byte WebAssembly decoder where the browser allows it and the JavaScript decoder otherwise.
 # The page's own security rules carry 'wasm-unsafe-eval' (allowed by the owner on 2026-10-17) and worker-src blob: (allowed on 2026-10-19) so the decoder may run.
 # The LFC Foundry notice (lfc-header.txt) is put in the stub byte for byte, as UTF-8, after the doctype line.   Usage: pack_lzma.py in.html out.html
 import sys, subprocess, os
