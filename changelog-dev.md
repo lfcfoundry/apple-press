@@ -18,6 +18,8 @@ Source for build 2026.10.31.2352 re-created in `source/` (the Oct 25 to 31 chang
 
 ### Details
 
+Smallest copy (added after the first release of this build): rebuilt with a matching packer and decoder (vendor lzma-pack files and latin1.py from JS-modules 98f56dda), 214,265 bytes. Opens with no errors and passes the replay focus check in the three browsers. Median load over 7 runs: Chromium 174 ms old, 155 new; Firefox 234 old, 208 new.
+
 - Found by comparing script structure of a build of the Oct 24 source with the live page: 33 differing places, all Oct 25 to 31 changes. Re-written: save-kit 1.4.0 lean (durable, recover), resting scene, curtain buffers freed, scene-layer build split, sticker-book copy trimming, `html{overflow-x:clip}`, plain characters (notice without emoji).
 - A build is 5 bytes smaller than the live page (local names in the sticker-book function); everything else matches. Screenshots in Firefox 158.0, ungoogled Chromium 156.0.8078.79 and WebKitGTK 2.52.6: sticker book 100% identical; game screen inside the live page's own run-to-run noise (99.15 to 99.90%).
 - The formatted reading copy of the live page (PR 50) is removed, since the real source replaces it.

@@ -7,6 +7,7 @@ The newest changes are first. The version number is at the bottom of the page. T
 ## December 24
 
 - After "Show me around" closes, the keyboard focus goes back to How to play instead of jumping to the apple.
+- The smallest copy of the game is up to date again.
 
 ## November 22
 
