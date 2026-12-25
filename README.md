@@ -142,7 +142,7 @@ There is a one-page [playtest card](PLAYTEST-CARD.md) for a grown-up who sits wi
 
 Please tell JNFoo what you find: anything confusing, anything too hard or too slow, anything that looks or runs badly, and which device and browser you used. If you have a GitHub account you can also open an issue on this page.
 
-The latest release was tested in Firefox 158.0, ungoogled Chromium 155.0.8059.39-1 and WebKitGTK 2.52.6, one at a time (listed at the top of [changelog.md](changelog.md)). Every test from 2026-10-24 on covers these three browsers (GNOME Web 46.5 was part of earlier tests).
+The latest release, build 2026.12.24.1940, was checked for keeping saves when browser storage is full in Firefox 158.0, ungoogled Chromium 156 and WebKitGTK 2.54.5, one at a time. The last full check set was run on build 2026.10.29.2010 (listed at the top of [changelog.md](changelog.md)). Every test from 2026-10-24 on covers these three browsers (GNOME Web 46.5 was part of earlier tests).
 
 ## 🆕 What's new
 
