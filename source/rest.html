@@ -6517,6 +6517,14 @@ var apFR = FieldReport.start({ name: 'apple-press', version: '__APV__' });
         try { r = after(c, raw); } catch (e) { return c; }
         return r === false || r === null ? null : isObj(r) ? r : c;
       }
+      function putMain(txt) {   // the spare copy gives up its room for one more try, and goes back if that fails too (it may be the only good save)
+        try { storage.setItem(key, txt); } catch (e) {
+          var spare = storage.getItem(bak);
+          if (spare === null) throw e;
+          storage.removeItem(bak);
+          try { storage.setItem(key, txt); } catch (e2) { try { storage.setItem(bak, spare); } catch (e3) {} throw e2; }
+        }
+      }
       var api = {
         validate: function (input) { return validateWith(fields, defaults, input); },
         // Returns a clean state rebuilt from the better slot (the main slot unless the backup has fewer broken numbers), else null.
@@ -6549,7 +6557,11 @@ var apFR = FieldReport.start({ name: 'apple-press', version: '__APV__' });
             var now = Date.now(), probe = null;
             state[stamp] = now;
             var txt = JSON.stringify(state);
-            storage.setItem(key, txt);
+            // storage full: the durable copy, which has room of its own, still takes this save, and recover() brings it back at the next start
+            try { putMain(txt); } catch (e) {
+              if (mirror) mirror.write(txt, now);
+              throw e;
+            }
             if (mirror) mirror.write(txt, now);
             if (Date.now() - backupAt > backupEvery) {
               try { storage.setItem(bak, txt); backupAt = Date.now(); } catch (e) { /* storage full: the main slot is safe */ }
@@ -6576,7 +6588,7 @@ var apFR = FieldReport.start({ name: 'apple-press', version: '__APV__' });
               var x = parseSlot(rec.t);
               if (!x || badFields(x) > 0 || !isNum(x[stamp]) || x[stamp] <= base) return null;
               var out = finish(x);
-              if (out) { try { storage.setItem(key, rec.t); } catch (e) {} }
+              if (out) { try { putMain(rec.t); } catch (e) { /* no room: the durable copy keeps it */ } }
               return out;
             } catch (e) { return null; }
           });
@@ -6860,10 +6872,22 @@ var apFR = FieldReport.start({ name: 'apple-press', version: '__APV__' });
   });
   // Writes progress to this browser's storage, with the time, so the welcome-back note knows how long you were away.
   function save() { return !saveOff && kit.save(state); }   // (true only when the browser really kept it; the Saved note and the Rest card rely on that)
+  // The newer save recover() found (below) also comes across the page's one reload in sessionStorage: with the browser's storage full, the main slot
+  // could not take it, and the reload would start from the older save again. Already checked by the kit; it is read once and removed.
+  var HANDKEY = 'apple-press-handoff', handedAt = -1;   // handedAt: when the save this page started from was made, if it came across a reload
+  function takeHandoff() {
+    try {
+      var t = sessionStorage.getItem(HANDKEY);
+      if (!t) return null;
+      sessionStorage.removeItem(HANDKEY);
+      return kit.validate(JSON.parse(t));
+    } catch (e) { return null; }
+  }
   // Reads a saved game from storage (the main slot, or the backup slot if the main one is unreadable), checking every value first.
   function load() {
     try {
-      var s = kit.load();
+      var s = kit.load(), h = takeHandoff();
+      if (h && okNum(h.seen, 0) > okNum(s && s.seen, 0)) { s = h; rawVer = h.ver; handedAt = h.seen; }
       if (s) {
         Object.keys(s).forEach(function (k) { state[k] = s[k]; });
         saveNewer = rawVer > SAVE_VER;
@@ -6872,15 +6896,16 @@ var apFR = FieldReport.start({ name: 'apple-press', version: '__APV__' });
   }
   load();
   // Crash safety: every save is also kept in the browser's own database (save-kit durable). If the browser was killed or crashed before the
-  // newer save reached the page's storage, recover() hands back the newer copy; the page then reloads once (once per tab session) so the game
+  // newer save reached the page's storage, recover() hands back the newer copy; the page then reloads once so the game
   // starts from it. Not used by the test pages (their own storage keys).
   if (!cfg.testParadise && !cfg.hiddenSpecials && !cfg.seasonPreview && kit.recover) {
     kit.recover().then(function (got) {
-      var again = false;
-      try { again = sessionStorage.getItem('apple-press-recovered') === '1'; } catch (e) {}
-      if (got && !again) {
+      if (!got || got.seen === handedAt) return;   // nothing newer, or this page already started from it
+      var ready = false;
+      try { sessionStorage.setItem(HANDKEY, JSON.stringify(got)); ready = true; } catch (e) {}
+      if (!ready) { try { ready = JSON.parse(localStorage.getItem(KEY)).seen === got.seen; } catch (e) {} }   // no sessionStorage: reload only when the main slot took it
+      if (ready) {
         saveOff = true;
-        try { sessionStorage.setItem('apple-press-recovered', '1'); } catch (e) {}
         location.reload();
       }
     }, function () {});
