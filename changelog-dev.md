@@ -2,6 +2,17 @@
 
 What changed on each date, newest first, for developers, in three depths: **Quick** (what changed), **Details** (what each change did, with the test browsers named where measured) and **Deep** (the full entry: reasons, numbers, tests). People who just play read [changelog.md](changelog.md). The game's source is private; this file describes the shipped single file.
 
+## 2026-12-24 · build 2026.12.24.1940
+
+### Quick
+Changes are now kept when the storage our apps share in the browser is full.
+
+### Details
+save-kit: when the main write fails for lack of room, the second copy takes the save. A recovered save now crosses the page reload in sessionStorage.
+
+### Deep
+All our pages share one 5 MB store. `save()` threw before writing its second copy.
+
 ## 2026-12-24 · build 2026.12.24.1646
 
 ### Quick
