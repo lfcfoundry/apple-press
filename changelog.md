@@ -2,7 +2,7 @@
 
 The newest changes are first. The version number is at the bottom of the page. The full, detailed list of changes and tests is kept separately by the people who build the game.
 
-**Tested in:** Firefox 158.0, ungoogled Chromium 155.0.8059.39-1 and WebKitGTK 2.52.6, one at a time (the newest build, 2026.10.29.2010, passed the full check set in Chromium and a screen-picture comparison in all three).
+**Tested in:** the newest build, 2026.12.24.1940, passed a full-storage save check in Firefox 158.0, ungoogled Chromium 156 and WebKitGTK 2.54.5, one at a time. The last full check set was build 2026.10.29.2010: full checks in ungoogled Chromium 155.0.8059.39-1 and a screen-picture comparison that also covered Firefox 158.0 and WebKitGTK 2.52.6.
 
 ## December 24
 
