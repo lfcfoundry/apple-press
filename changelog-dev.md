@@ -2,6 +2,18 @@
 
 What changed on each date, newest first, for developers, in three depths: **Quick** (what changed), **Details** (what each change did, with the test browsers named where measured) and **Deep** (the full entry: reasons, numbers, tests). People who just play read [changelog.md](changelog.md). The game's source is private; this file describes the shipped single file.
 
+## 2026-12-31 · build 2026.12.31.1417
+
+### Quick
+The Grown-ups door covers open dialogs and cannot be walked around; start-up errors reach the slow-moment note. Saves are unaffected.
+
+### Details
+- grown-ups-door 1.1.0 (was 1.0.0): a real dialog, opened with `showModal`. The guarded links have no address until the task is done, so a middle click, a long press or "open in new tab" opens nothing. They stay links for the keyboard and screen readers.
+- slow-note 1.1.0 (was 1.0.0), started right after field-report at the top of the game script; its buttons are still set up near the end.
+
+### Deep
+The note used to start near the end of the game's one big function and skip its first 4 seconds, so an error that stopped the start-up was never kept.
+
 ## 2026-12-31 · build 2026.12.31.0432
 
 ### Quick
