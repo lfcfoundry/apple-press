@@ -7189,7 +7189,7 @@ var apFR = FieldReport.start({ name: 'apple-press', version: '__APV__' });
       if (ready) {
         saveOff = true;
         location.reload();
-      }
+      } else kit.recoverLater();   // the copy is kept and offered at the next start
     }, function () {});
   }
   apMarks.state = performance.now();
