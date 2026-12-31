@@ -4,7 +4,7 @@ This folder is the readable source of Apple Press. The game is three files, `wra
 
 ## Which version this is
 
-**This is the source of the live build, 2026.10.31.2352.** It was re-created on 2026-11-22: the 2026.10.24.1419 source plus the Oct 25 to 31 changes (crash-safe saves with save-kit 1.4.0, the resting scene, the smaller curtain buffers, the split scene-layer build, the sticker-book copy trimming, the sideways-scroll fix and the plain-characters pass), checked against the live page.
+**This source builds 2026.12.31.0432.** It was re-created on 2026-11-22: the 2026.10.24.1419 source plus the Oct 25 to 31 changes (crash-safe saves with save-kit 1.4.0, the resting scene, the smaller curtain buffers, the split scene-layer build, the sticker-book copy trimming, the sideways-scroll fix and the plain-characters pass), checked against the live page.
 
 A build from here is **not byte for byte** the live page: it is 5 bytes smaller (747,462 against 747,467), because the live page's sticker-book function was written with different short local names. Comparing the code structure of the two (every script token, with short names ignored) shows no other difference. Screenshots of the live page and a build from here match in Firefox 158.0, ungoogled Chromium 156 and WebKitGTK 2.52.6 (the sticker book 100%; the game screen within the live page's own run-to-run noise). Details: `RECOVERY.md`. The earlier private source (with the QA suites) is in the private knowledge base up to 2026.10.24.1419.
 
@@ -33,7 +33,7 @@ Edit only `wrap-head.html`, `head.html` and `rest.html`, never the built files. 
 | `latin1.py` | Copy of JS-modules `single-file-tools/latin1.py` |
 | `pack.py`, `pack_lzma.py`, `vendor/lzma-pack/` | The two self-extracting small copies |
 | `check.js` | Syntax check of the page scripts |
-| `vendor/save-kit.js` | The save-kit 1.4.0 lean build that is pasted into `rest.html` (section on saving) |
+| `vendor/save-kit.js` | The save-kit 2.9.0 lean build that is pasted into `rest.html` (section on saving) |
 
 The test suites and picture checks are not in this folder (they are in the private knowledge base at the 2026.10.24.1419 snapshot).
 
