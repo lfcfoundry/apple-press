@@ -23,11 +23,11 @@ small{color:#6b655e}
 <iframe id="frame" title="Game being tested"></iframe>
 <div id="card">
   <h1>Freeze tester</h1>
-  <div id="intro"><p>Checks whether Apple Press and Pineapple Defense freeze on this device. It plays both by itself, twice, in about 90 seconds. Keep this page in front and do not touch it.</p><p><small>Your saved games are not read or changed.</small></p></div>
-  <p id="status" aria-live="polite"></p>
+  <div id="intro"><p>Checks whether Apple Press and Pineapple Defense freeze on this device. It plays both by itself, twice, in about 90 seconds. Keep this page in front and do not touch it.</p><p><b>Goal: no picture takes longer than 33 ms</b> (a thousandth of a second is 1 ms). Longer ones are felt as stutters or freezes.</p><p><small>Your saved games are not read or changed.</small></p></div>
+  <p id="status" aria-live="polite"></p><p id="awake"></p>
   <ul id="res"></ul>
   <button id="start">Start</button><button id="save" hidden>Save results</button><button id="copy" class="alt" hidden>Copy results</button>
-  <p><small>Tester version 2026.12.31.1039</small></p>
+  <p><small>Tester version 2026.12.31.1046</small></p>
 </div>
 <script>
 (function () {
@@ -46,13 +46,20 @@ small{color:#6b655e}
         key: function (i) { return Object.keys(m)[i] || null; }, get length() { return Object.keys(m).length; } };
     };
     var put = function (n, v) { Object.defineProperty(window, n, { configurable: true, get: function () { return v; } }); };
-    put('localStorage', make(seed)); put('sessionStorage', make({})); put('indexedDB', undefined); put('BroadcastChannel', undefined);
+    // If the throwaway storage cannot be put in place, stop the game before any of its code runs.
+    try {
+      var mem = make(seed);
+      put('localStorage', mem); put('sessionStorage', make({})); put('indexedDB', undefined); put('BroadcastChannel', undefined);
+      if (window.localStorage !== mem) throw 0;
+      window.__shim = true; window.__noTabGuard = true;   // the copy never asks for the real game's "open elsewhere" lock
+    } catch (e) { window.stop(); }
   }
 
   var games = [
     { name: 'Apple Press', url: 'play/', hash: '#nosplash', settle: 3000,
       seed: function () { return { 'apple-press-v2': JSON.stringify({ count: 1e12, total: 1e13, owned: { 'Sturdy Basket': 50, "Neighbor's Kid": 50, 'Delivery Vans': 50 }, credits: 50, bowned: { 'Auto Clicker': 5 }, taps: 9000, secs: 9000, ver: 1, seen: Date.now() }) }; },
       start: function () {},
+      played: function (w) { var x = w.localStorage.getItem('apple-press-v2') || '', t = x.match(/"taps":(\d+)/); return !!t && +t[1] > 9000; },
       play: function (d, stop) {
         var i = 0;
         (function press() {
@@ -65,17 +72,18 @@ small{color:#6b655e}
     { name: 'Pineapple Defense', url: '../pineapple-defense/play/', hash: '#qa', settle: 2500,
       seed: function () { return { 'pd-save': JSON.stringify({ stage: 5, wave: 6, golden: 200, cheer: 100, cleared: 4, bank: 9000, tr: 1, tc: 1, thr: 50, gu: 3, um: 3, ra: 2, seen: Date.now() }) }; },
       start: async function (d, w) { var b = d.querySelector('#bCont'); if (!b || !w.__pd) throw Error('the game did not open'); b.click(); w.__pd.bot = true; await wait(6000); },
-      play: function () {} }
+      play: function () {},
+      played: function (w) { return w.__pd.shots > 0; } }
   ];
 
   function measure(ms) {
     return new Promise(function (res) {
-      var last = 0, t0 = 0, worst = 0, over = 0, n = 0;
+      var last = 0, t0 = 0, worst = 0, over = 0, slow = 0, n = 0;
       function tick(t) {
         if (!t0) t0 = t;
-        if (last) { var g = t - last; n++; if (g > worst) worst = g; if (g > 100) over++; }
+        if (last) { var g = t - last; n++; if (g > worst) worst = g; if (g > 100) over++; if (g > 34) slow++; }
         last = t;
-        if (t - t0 < ms) requestAnimationFrame(tick); else res({ worst: Math.round(worst), over: over, fps: Math.round(n / ((t - t0) / 1000)) });
+        if (t - t0 < ms) requestAnimationFrame(tick); else res({ worst: Math.round(worst), over: over, slow: slow, fps: Math.round(n / ((t - t0) / 1000)) });
       }
       requestAnimationFrame(tick);
     });
@@ -83,15 +91,21 @@ small{color:#6b655e}
 
   async function one(g, html) {
     var page = html.replace(/<!doctype html>/i, function (m) { return m + '<script>(' + shim + ')(' + JSON.stringify(g.seed()).replace(/</g, '\\u003c') + ')<\/script>'; });
+    if (page === html) throw Error(g.name + ' could not be set up safely, so it was not opened');
     var url = URL.createObjectURL(new Blob([page], { type: 'text/html;charset=utf-8' }));
     var done = false;
     try {
       await new Promise(function (res, rej) { frame.onload = res; setTimeout(function () { rej(Error('the game did not load')); }, 20000); frame.style.display = 'block'; frame.src = url + g.hash; });
       var w = frame.contentWindow, d = frame.contentDocument;
+      if (!w.__shim) throw Error(g.name + ' could not be set up safely');
       await wait(g.settle);
       await g.start(d, w);
       g.play(d, function () { return done; });
-      return await measure(14000);
+      var played = false, look = setInterval(function () { if (g.played(w)) played = true; }, 500);
+      var m;
+      try { m = await measure(14000); } finally { clearInterval(look); }
+      if (!played && !g.played(w)) throw Error(g.name + ' did not play, so there is no result. Close other tabs with the games and run again');
+      return m;
     } finally { done = true; frame.onload = null; frame.src = 'about:blank'; frame.style.display = 'none'; URL.revokeObjectURL(url); }
   }
 
@@ -102,6 +116,9 @@ small{color:#6b655e}
 
   $('start').addEventListener('click', async function () {
     this.disabled = true; this.textContent = 'Running...'; $('save').hidden = $('copy').hidden = true;
+    var lock = null;
+    try { lock = await navigator.wakeLock.request('screen'); } catch (e) {}
+    $('awake').textContent = lock ? '' : 'Keep your screen on until it finishes.';
     $('res').textContent = ''; rows = []; hidden = false; document.body.classList.add('running');
     try {
       $('status').textContent = 'Getting the two games...';
@@ -112,14 +129,15 @@ small{color:#6b655e}
         var label = games[k].name + ', try ' + round;
         $('status').textContent = 'Part ' + (++part) + ' of 4: ' + label + (rows.length ? '. Last: ' + rows[rows.length - 1].worst + ' ms' : '');
         var m = await one(games[k], pages[k]); m.label = label; rows.push(m);
-        add(label, 'longest ' + m.worst + ' ms');
+        add(label, 'longest ' + m.worst + ' ms, ' + m.slow + ' over 33');
       }
-      var ver = function (h) { var x = h.match(/20\d\d\.\d\d\.\d\d\.\d{4}|v\d+\.\d+(\.\d+)?/); return x ? x[0] : 'unknown'; };
-      text = '# Freeze tester results\n\n- Tester version: 2026.12.31.1039\n- Browser: ' + navigator.userAgent + '\n- Window: ' + innerWidth + ' x ' + innerHeight + ' at ' + devicePixelRatio + 'x\n- Game builds: Apple Press ' + ver(pages[0]) + ', Pineapple Defense ' + ver(pages[1]) + '\n' + (hidden ? '- WARNING: the page was hidden during the test, so run it again\n' : '') +
-        '\n| Part | Longest freeze (ms) | Freezes over 100 ms | FPS |\n|---|---|---|---|\n' + rows.map(function (x) { return '| ' + x.label + ' | ' + x.worst + ' | ' + x.over + ' | ' + x.fps + ' |'; }).join('\n') + '\n';
+      var ver = function (h) { var a = h.match(/Alpha (20\d\d\.\d\d\.\d\d\.\d{4})/); if (a) return a[1]; var x = h.match(/20\d\d\.\d\d\.\d\d\.\d{4}|v\d+\.\d+(\.\d+)?/); return x ? x[0] : 'unknown'; };
+      text = '# Freeze tester results\n\n- Tester version: 2026.12.31.1046\n- Browser: ' + navigator.userAgent + '\n- Window: ' + innerWidth + ' x ' + innerHeight + ' at ' + devicePixelRatio + 'x\n- Game builds: Apple Press ' + ver(pages[0]) + ', Pineapple Defense ' + ver(pages[1]) + '\n' + (hidden ? '- WARNING: the page was hidden during the test, so run it again\n' : '') +
+        '\nGoal: no picture takes longer than 33 ms.\n\n| Part | Longest freeze (ms) | Pictures over 33 ms | Over 100 ms | FPS |\n|---|---|---|---|---|\n' + rows.map(function (x) { return '| ' + x.label + ' | ' + x.worst + ' | ' + x.slow + ' | ' + x.over + ' | ' + x.fps + ' |'; }).join('\n') + '\n';
       $('status').textContent = hidden ? 'The page was hidden during the test. Please tap Run again.' : 'Done. Tap Save results (or Copy) and send it in the chat.';
       $('save').hidden = $('copy').hidden = false;
     } catch (e) { $('status').textContent = 'The test stopped: ' + e.message + '.'; }
+    if (lock) lock.release().catch(function () {});
     document.body.classList.remove('running'); this.disabled = false; this.textContent = 'Run again';
   });
   $('save').addEventListener('click', function () {
