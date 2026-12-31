@@ -129,7 +129,7 @@ small{color:#6b655e}
         var label = games[k].name + ', try ' + round;
         $('status').textContent = 'Part ' + (++part) + ' of 4: ' + label + (rows.length ? '. Last: ' + rows[rows.length - 1].worst + ' ms' : '');
         var m = await one(games[k], pages[k]); m.label = label; rows.push(m);
-        add(label, 'longest ' + m.worst + ' ms, ' + m.slow + ' over 33');
+        add(label, 'longest ' + m.worst + ' ms, ' + m.slow + ' pictures over 33 ms');
       }
       var ver = function (h) { var a = h.match(/Alpha (20\d\d\.\d\d\.\d\d\.\d{4})/); if (a) return a[1]; var x = h.match(/20\d\d\.\d\d\.\d\d\.\d{4}|v\d+\.\d+(\.\d+)?/); return x ? x[0] : 'unknown'; };
       text = '# Freeze tester results\n\n- Tester version: 2026.12.31.1046\n- Browser: ' + navigator.userAgent + '\n- Window: ' + innerWidth + ' x ' + innerHeight + ' at ' + devicePixelRatio + 'x\n- Game builds: Apple Press ' + ver(pages[0]) + ', Pineapple Defense ' + ver(pages[1]) + '\n' + (hidden ? '- WARNING: the page was hidden during the test, so run it again\n' : '') +
