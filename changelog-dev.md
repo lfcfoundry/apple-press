@@ -2,6 +2,17 @@
 
 What changed on each date, newest first, for developers, in three depths: **Quick** (what changed), **Details** (what each change did, with the test browsers named where measured) and **Deep** (the full entry: reasons, numbers, tests). People who just play read [changelog.md](changelog.md). The game's source is private; this file describes the shipped single file.
 
+## 2026-12-31 · build 2026.12.31.0432
+
+### Quick
+Newer progress is no longer replaced by older progress after a crash. Old saves open as before.
+
+### Details
+save-kit 2.9.0 (was 1.4.0). Start over replaces the second copy on purpose; a recovered save handed across the reload is always used.
+
+### Deep
+A failed or late database read used to count as "nothing there", so the next save overwrote the newer copy.
+
 ## 2026-12-24 · build 2026.12.24.1940
 
 ### Quick
