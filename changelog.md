@@ -4,6 +4,10 @@ The newest changes are first. The version number is at the bottom of the page. T
 
 **Tested in:** the newest build, 2026.12.24.1940, passed a full-storage save check in Firefox 158.0, ungoogled Chromium 156 and WebKitGTK 2.54.5, one at a time. The last full check set was build 2026.10.29.2010: full checks in ungoogled Chromium 155.0.8059.39-1 and a screen-picture comparison that also covered Firefox 158.0 and WebKitGTK 2.52.6.
 
+## December 31
+
+- Your newest progress now survives a crash, even if the browser is slow or unable to open its second copy of your save.
+
 ## December 24
 
 - Changes are now kept when the storage our apps share in the browser is full.
