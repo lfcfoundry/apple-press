@@ -6,6 +6,8 @@ The newest changes are first. The version number is at the bottom of the page. T
 
 ## December 31
 
+- The links to our other games can no longer be opened around the Grown-ups door with a middle click, a long press or "open in new tab".
+- The slow-moment note (Save & load, "Copy note") now also keeps errors that happen while the game starts.
 - Your newest progress now survives a crash, even if the browser is slow or unable to open its second copy of your save.
 
 ## December 24
